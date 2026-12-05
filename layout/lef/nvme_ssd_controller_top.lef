@@ -1,0 +1,387 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+# Technology: SkyWater 130nm (1 DBU = 1 nm)
+
+MACRO nvme_ssd_controller_top
+  CLASS BLOCK ;
+  ORIGIN 0.000 0.000 ;
+  SIZE 662.000 BY 662.000 ;
+  SYMMETRY X Y R90 ;
+  PIN clk
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 74.954 19.000 77.954 24.000 ;
+    END
+  END clk
+  PIN rst_n
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 125.863 19.000 128.863 24.000 ;
+    END
+  END rst_n
+  PIN host_db_wr_en
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 176.772 19.000 179.772 24.000 ;
+    END
+  END host_db_wr_en
+  PIN host_db_addr
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 227.681 19.000 230.681 24.000 ;
+    END
+  END host_db_addr
+  PIN host_db_val
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 278.590 19.000 281.590 24.000 ;
+    END
+  END host_db_val
+  PIN host_cmd_valid
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 329.500 19.000 332.500 24.000 ;
+    END
+  END host_cmd_valid
+  PIN host_cmd_dw0
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 380.409 19.000 383.409 24.000 ;
+    END
+  END host_cmd_dw0
+  PIN host_cmd_dw1
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 431.318 19.000 434.318 24.000 ;
+    END
+  END host_cmd_dw1
+  PIN host_cmd_dw10
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 482.227 19.000 485.227 24.000 ;
+    END
+  END host_cmd_dw10
+  PIN host_cmd_dw11
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 533.136 19.000 536.136 24.000 ;
+    END
+  END host_cmd_dw11
+  PIN host_cmd_dw12
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 584.045 19.000 587.045 24.000 ;
+    END
+  END host_cmd_dw12
+  PIN host_cmd_ready
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 74.954 638.000 77.954 643.000 ;
+    END
+  END host_cmd_ready
+  PIN host_cqe_valid
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 125.863 638.000 128.863 643.000 ;
+    END
+  END host_cqe_valid
+  PIN host_cqe_data
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 176.772 638.000 179.772 643.000 ;
+    END
+  END host_cqe_data
+  PIN host_msix_irq
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 227.681 638.000 230.681 643.000 ;
+    END
+  END host_msix_irq
+  PIN nand_cle
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 278.590 638.000 281.590 643.000 ;
+    END
+  END nand_cle
+  PIN nand_ale
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 329.500 638.000 332.500 643.000 ;
+    END
+  END nand_ale
+  PIN nand_ce_n
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 380.409 638.000 383.409 643.000 ;
+    END
+  END nand_ce_n
+  PIN nand_we_n
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 431.318 638.000 434.318 643.000 ;
+    END
+  END nand_we_n
+  PIN nand_re_n
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 482.227 638.000 485.227 643.000 ;
+    END
+  END nand_re_n
+  PIN nand_dqs
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 533.136 638.000 536.136 643.000 ;
+    END
+  END nand_dqs
+  PIN nand_dq_out
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+      RECT 584.045 638.000 587.045 643.000 ;
+    END
+  END nand_dq_out
+  PIN nand_dq_in
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 74.954 24.000 77.954 ;
+    END
+  END nand_dq_in
+  PIN host_ecc_enc_start
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 125.863 24.000 128.863 ;
+    END
+  END host_ecc_enc_start
+  PIN host_ecc_enc_data
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 176.772 24.000 179.772 ;
+    END
+  END host_ecc_enc_data
+  PIN host_ecc_enc_valid
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 227.681 24.000 230.681 ;
+    END
+  END host_ecc_enc_valid
+  PIN host_ecc_enc_done
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 278.590 24.000 281.590 ;
+    END
+  END host_ecc_enc_done
+  PIN host_ecc_enc_parity
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 329.500 24.000 332.500 ;
+    END
+  END host_ecc_enc_parity
+  PIN host_ecc_dec_start
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 380.409 24.000 383.409 ;
+    END
+  END host_ecc_dec_start
+  PIN host_ecc_dec_data
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 431.318 24.000 434.318 ;
+    END
+  END host_ecc_dec_data
+  PIN host_ecc_dec_valid
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 482.227 24.000 485.227 ;
+    END
+  END host_ecc_dec_valid
+  PIN host_ecc_dec_parity
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 533.136 24.000 536.136 ;
+    END
+  END host_ecc_dec_parity
+  PIN host_ecc_dec_done
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 19.000 584.045 24.000 587.045 ;
+    END
+  END host_ecc_dec_done
+  PIN host_ecc_dec_corrected
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 638.000 74.954 643.000 77.954 ;
+    END
+  END host_ecc_dec_corrected
+  PIN host_ecc_dec_errors
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 638.000 125.863 643.000 128.863 ;
+    END
+  END host_ecc_dec_errors
+  PIN host_ecc_dec_uncorr
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 638.000 176.772 643.000 179.772 ;
+    END
+  END host_ecc_dec_uncorr
+  PIN host_erase_req
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 638.000 227.681 643.000 230.681 ;
+    END
+  END host_erase_req
+  PIN host_erase_block_idx
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 638.000 278.590 643.000 281.590 ;
+    END
+  END host_erase_block_idx
+  PIN status_cmd_pending
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 638.000 329.500 643.000 332.500 ;
+    END
+  END status_cmd_pending
+  PIN status_gc_needed
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 638.000 380.409 643.000 383.409 ;
+    END
+  END status_gc_needed
+  PIN status_max_erase_count
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 638.000 431.318 643.000 434.318 ;
+    END
+  END status_max_erase_count
+  PIN NC_PAD_41
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 638.000 482.227 643.000 485.227 ;
+    END
+  END NC_PAD_41
+  PIN NC_PAD_42
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 638.000 533.136 643.000 536.136 ;
+    END
+  END NC_PAD_42
+  PIN NC_PAD_43
+    DIRECTION INOUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+      RECT 638.000 584.045 643.000 587.045 ;
+    END
+  END NC_PAD_43
+  PIN VDD
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER met5 ;
+      RECT 26.000 26.000 636.000 31.000 ;
+    END
+  END VDD
+  PIN VSS
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER met5 ;
+      RECT 26.000 34.000 636.000 39.000 ;
+    END
+  END VSS
+  OBS
+    LAYER met4 ;
+      RECT 26.000 26.000 636.000 636.000 ;
+    LAYER met5 ;
+      RECT 26.000 26.000 636.000 636.000 ;
+  END
+END nvme_ssd_controller_top
+
+END LIBRARY

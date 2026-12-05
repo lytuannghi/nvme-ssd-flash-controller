@@ -1,0 +1,158 @@
+VERSION 5.8 ;
+DIVIDERCHAR "/" ;
+BUSBITCHARS "[]" ;
+DESIGN nvme_ssd_controller_top ;
+TECHNOLOGY SkyWater_130nm ;
+UNITS DISTANCE MICRONS 1000 ;
+DIEAREA ( 0 0 ) ( 662000 662000 ) ;
+
+COMPONENTS 6 ;
+  - u_cmd_parser nvme_admin_cmd_parser + FIXED ( 51000 51000 ) N ;
+  - u_queue_mgr nvme_queue_manager + FIXED ( 241666 51000 ) N ;
+  - u_ftl flash_translation_layer + FIXED ( 432332 51000 ) N ;
+  - u_bch_ecc bch_ecc_engine + FIXED ( 51000 337000 ) N ;
+  - u_nand_ctrl toggle_nand_channel_controller + FIXED ( 241666 337000 ) N ;
+  - u_aux_tile_5 sky130_stdcell_tile + FIXED ( 432332 337000 ) N ;
+END COMPONENTS
+
+PINS 44 ;
+  - clk + NET clk + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 76454 21500 ) N ;
+  - rst_n + NET rst_n + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 127363 21500 ) N ;
+  - host_db_wr_en + NET host_db_wr_en + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 178272 21500 ) N ;
+  - host_db_addr + NET host_db_addr + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 229181 21500 ) N ;
+  - host_db_val + NET host_db_val + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 280090 21500 ) N ;
+  - host_cmd_valid + NET host_cmd_valid + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 331000 21500 ) N ;
+  - host_cmd_dw0 + NET host_cmd_dw0 + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 381909 21500 ) N ;
+  - host_cmd_dw1 + NET host_cmd_dw1 + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 432818 21500 ) N ;
+  - host_cmd_dw10 + NET host_cmd_dw10 + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 483727 21500 ) N ;
+  - host_cmd_dw11 + NET host_cmd_dw11 + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 534636 21500 ) N ;
+  - host_cmd_dw12 + NET host_cmd_dw12 + DIRECTION INPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 585545 21500 ) N ;
+  - host_cmd_ready + NET host_cmd_ready + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 76454 640500 ) N ;
+  - host_cqe_valid + NET host_cqe_valid + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 127363 640500 ) N ;
+  - host_cqe_data + NET host_cqe_data + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 178272 640500 ) N ;
+  - host_msix_irq + NET host_msix_irq + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 229181 640500 ) N ;
+  - nand_cle + NET nand_cle + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 280090 640500 ) N ;
+  - nand_ale + NET nand_ale + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 331000 640500 ) N ;
+  - nand_ce_n + NET nand_ce_n + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 381909 640500 ) N ;
+  - nand_we_n + NET nand_we_n + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 432818 640500 ) N ;
+  - nand_re_n + NET nand_re_n + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 483727 640500 ) N ;
+  - nand_dqs + NET nand_dqs + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 534636 640500 ) N ;
+  - nand_dq_out + NET nand_dq_out + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met2 ( -1500 -2500 ) ( 1500 2500 )
+    + FIXED ( 585545 640500 ) N ;
+  - nand_dq_in + NET nand_dq_in + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 76454 ) N ;
+  - host_ecc_enc_start + NET host_ecc_enc_start + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 127363 ) N ;
+  - host_ecc_enc_data + NET host_ecc_enc_data + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 178272 ) N ;
+  - host_ecc_enc_valid + NET host_ecc_enc_valid + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 229181 ) N ;
+  - host_ecc_enc_done + NET host_ecc_enc_done + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 280090 ) N ;
+  - host_ecc_enc_parity + NET host_ecc_enc_parity + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 331000 ) N ;
+  - host_ecc_dec_start + NET host_ecc_dec_start + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 381909 ) N ;
+  - host_ecc_dec_data + NET host_ecc_dec_data + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 432818 ) N ;
+  - host_ecc_dec_valid + NET host_ecc_dec_valid + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 483727 ) N ;
+  - host_ecc_dec_parity + NET host_ecc_dec_parity + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 534636 ) N ;
+  - host_ecc_dec_done + NET host_ecc_dec_done + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 21500 585545 ) N ;
+  - host_ecc_dec_corrected + NET host_ecc_dec_corrected + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 640500 76454 ) N ;
+  - host_ecc_dec_errors + NET host_ecc_dec_errors + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 640500 127363 ) N ;
+  - host_ecc_dec_uncorr + NET host_ecc_dec_uncorr + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 640500 178272 ) N ;
+  - host_erase_req + NET host_erase_req + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 640500 229181 ) N ;
+  - host_erase_block_idx + NET host_erase_block_idx + DIRECTION INPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 640500 280090 ) N ;
+  - status_cmd_pending + NET status_cmd_pending + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 640500 331000 ) N ;
+  - status_gc_needed + NET status_gc_needed + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 640500 381909 ) N ;
+  - status_max_erase_count + NET status_max_erase_count + DIRECTION OUTPUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 640500 432818 ) N ;
+  - NC_PAD_41 + NET NC_PAD_41 + DIRECTION INOUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 640500 483727 ) N ;
+  - NC_PAD_42 + NET NC_PAD_42 + DIRECTION INOUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 640500 534636 ) N ;
+  - NC_PAD_43 + NET NC_PAD_43 + DIRECTION INOUT + USE SIGNAL
+    + LAYER met3 ( -2500 -1500 ) ( 2500 1500 )
+    + FIXED ( 640500 585545 ) N ;
+END PINS
+
+SPECIALNETS 2 ;
+  - VDD + USE POWER + ROUTED met5 5000 ( 26000 28500 ) ( 636000 28500 ) ;
+  - VSS + USE GROUND + ROUTED met5 5000 ( 34000 36500 ) ( 628000 36500 ) ;
+END SPECIALNETS
+
+END DESIGN

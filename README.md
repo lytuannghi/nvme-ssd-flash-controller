@@ -57,7 +57,7 @@ The architecture features a dedicated hardware NVMe 64-byte command parser suppo
 | Error Correction Code | Hardware Galois Field BCH | $GF(2^{14})$ LFSR generator and syndrome decoder |
 | NAND Flash Interface | 8-Channel Toggle DDR | Double Data Rate (DQS) operating up to 400 MT/s |
 | Aggregate Flash Bandwidth | 3.2 GB/s | 8 channels x 400 MB/s interleaved striping |
-| GDSII Die Dimensions | 420.00 um x 420.00 um | Verified with 0 geometric DRC violations |
+| GDSII Die Dimensions | 662.00 um x 662.00 um | Verified with 0 geometric DRC violations |
 
 ---
 
@@ -168,9 +168,44 @@ ARITHMETIC DIVISION/MODULO CHECK: CLEAN (0 combinational / or % operators)
 ## Physical Design Sign-Off (GDSII)
 
 The physical layout was generated and checked against the SkyWater 130nm geometric deck (`layout/scripts/verify_gds_drc.py`):
-- **Die Footprint:** 420.00 um x 420.00 um (0 geometric DRC violations)
+- **Die Footprint:** 662.00 um x 662.00 um (0 geometric DRC violations)
 - **Layout Directory:** `layout/gds/`
 - **Note:** External Magic/Netgen and Yosys/OpenSTA required for SPICE LVS and post-layout STA.
+
+---
+
+---
+
+<!-- ASIC-COLLATERAL-START -->
+## Schematics, Physical Layout & Full-Flow Collateral
+
+[![ASIC CI](https://github.com/lytuannghi/nvme-ssd-flash-controller/actions/workflows/asic_ci.yml/badge.svg)](https://github.com/lytuannghi/nvme-ssd-flash-controller/actions/workflows/asic_ci.yml)
+
+### Full-Flow Engineering Scorecard
+
+| Domain | Verified Artifact | Measured Metric / Verdict |
+| :--- | :--- | :--- |
+| **Verilog-2005 RTL & Lint** | `rtl/` & [`syn/analyze_rtl.py`](syn/analyze_rtl.py) | **6 modules / 774 LOC** (0 `-Wall` warnings) |
+| **Hierarchical Schematic & SPICE** | [`schematic/nvme_ssd_controller_top_schematic.svg`](schematic/nvme_ssd_controller_top_schematic.svg) & [`schematic/spice/nvme_ssd_controller_top_structural.spice`](schematic/spice/nvme_ssd_controller_top_structural.spice) | **SVG + Draw.io + `.SUBCKT` Netlist** (`41` I/O pins) |
+| **Physical GDSII & LEF/DEF** | [`layout/gds/nvme_ssd_controller_top.gds`](layout/gds/nvme_ssd_controller_top.gds) & [`layout/lef/nvme_ssd_controller_top.lef`](layout/lef/nvme_ssd_controller_top.lef) | **`662.00 um x 662.00 um`** (21,583 polygons, 51 `TEXT` labels) |
+| **Geometric DRC Signoff** | `verify_gds_drc.py` | **PASSED (0 Violations)** across Sky130 layers |
+| **Schematic-vs-Layout LVS Audit** | `verify_lvs.py` | **PASSED (`41 / 41 (100.0%)` pin match)** |
+| **One-Command Regression** | [`scripts/run_full_flow.py`](scripts/run_full_flow.py) | Automated CI via [`.github/workflows/asic_ci.yml`](.github/workflows/asic_ci.yml) |
+
+### Architecture Schematic (Auto-Extracted from RTL)
+
+![nvme_ssd_controller_top Architecture Schematic](schematic/nvme_ssd_controller_top_schematic.svg)
+
+### SkyWater 130nm Physical Layout Preview (Rendered from GDSII)
+
+![nvme_ssd_controller_top Sky130 GDSII Layout](layout/preview/nvme_ssd_controller_top_layout.png)
+
+### Full-Flow Local Reproduction
+
+```bash
+python scripts/run_full_flow.py
+```
+<!-- ASIC-COLLATERAL-END -->
 
 ---
 

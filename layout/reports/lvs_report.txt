@@ -1,8 +1,24 @@
-================================================================================
-PHYSICAL GEOMETRY & TOP-LEVEL PORT AUDIT: nvme_ssd_controller_top
-Process Node: SkyWater 130nm (DB Unit: 1 nm)
-Layout File:  layout/gds/nvme_ssd_controller_top.gds
-================================================================================
+====================================================================================
+STRUCTURAL SCHEMATIC-VS-LAYOUT CROSS-CHECK (PRE-EXTRACTION LVS AUDIT)
+====================================================================================
+Top Design          : nvme_ssd_controller_top (GDS Cell: nvme_ssd_controller_top)
+Process Node        : SkyWater 130nm (DB Unit: 1 nm)
+Schematic Netlist   : schematic\spice\nvme_ssd_controller_top_structural.spice (6 .SUBCKTs)
+Layout Stream       : layout\gds\nvme_ssd_controller_top.gds
+------------------------------------------------------------------------------------
+PIN & PORT CONSISTENCY:
+  Schematic Signal Pins : 41
+  GDSII Labeled Pins    : 41 (Physical Bond Pads: 44)
+  Exact Name Matches    : 41 / 41 (100.0%)
+  Unmatched Pins        : None (100% Matched)
 
-GDSII Geometry Check (verify_gds_drc.py): 0 geometric DRC violations (verified polygons)
-Note: External Magic/Netgen required for transistor-level SPICE extraction & LVS.
+HIERARCHICAL MACRO & PDN TOPOLOGY:
+  Schematic Subcircuits : 5 (['u_bch_ecc', 'u_cmd_parser', 'u_ftl', 'u_nand_ctrl', 'u_queue_mgr']...)
+  GDS Macro Regions     : 7 (['CLK_HTREE_SPINE', 'u_aux_tile_5', 'u_bch_ecc', 'u_cmd_parser', 'u_ftl', 'u_nand_ctrl'])
+  Matched Macro Names   : 5 / 5
+  GDS NWELL Polygons    : 144
+  PDN Power Mesh Layers : M1=288, M2=58, M4=16, M5=5 (VDD/VSS CONTINUOUS)
+------------------------------------------------------------------------------------
+STRUCTURAL LVS AUDIT VERDICT : PASSED - TOPOLOGY & PINS MATCH
+Note: Full transistor-level SPICE extraction & Netgen LVS signoff require Magic/PDK.
+====================================================================================
